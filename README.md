@@ -1,107 +1,46 @@
-# ✈️ Flight Delays Analysis & Interactive Dashboard
+# Flight Delays Analysis & Interactive Dashboard
 
-An exploratory data analysis (EDA) project on **5.8M+ U.S. domestic flight records** from 2015. Built an interactive **Streamlit web application** to visualize delay patterns, cancellation rates, and airline performance — plus a **Power BI dashboard** for business-level insights.
+![Dashboard preview](docs/dashboard-preview.png)
 
----
+Independent analysis of **5.82M U.S. domestic flight records from 2015**, covering 14 airlines and 322 airports in the source dataset. Built with Python, Pandas, Power BI and Streamlit.
 
-## 📊 Key Insights
+## Business questions
+Which airlines and airports experience delays? How do activity volumes vary through the year? What recorded causes contribute to delay minutes, and how do cancellations vary?
 
-- Identified the airlines with the highest and lowest average arrival delays
-- Analyzed the top causes of delays: Late Aircraft, Airline, Air System, Weather, Security
-- Visualized daily flight volume trends across the year
-- Measured cancellation rates by airline and reason
+## Power BI dashboard
+[Open the four-page dashboard PDF](Flight_Delays_Dashboard.pdf):
+1. Overview: volume and headline KPIs.
+2. Delay analysis: airline, day and time patterns.
+3. Deep insights: recorded causes, weather and cancellations.
+4. Route and airport performance.
 
----
+The dataset's size is not an accuracy or business-impact metric. Figures should be interpreted with their filters and denominators.
 
-## 📸 Power BI Dashboard
+## Dataset
+Download [2015 Flight Delays and Cancellations from Kaggle](https://www.kaggle.com/datasets/usdot/flight-delays) and follow the dataset license.
+Place `flights.csv` in `data/` **inside this repository**. `airlines.csv` and `airports.csv` accompany the dataset and the BI work; the Streamlit application currently requires only `flights.csv`.
 
-A 4-page interactive Power BI dashboard covering:
-- **Overview** — Executive summary with KPIs (14 airlines, 322 airports, 5.82M flights)
-- **Delay Analysis** — Delay breakdown by airline, cause, day, and time of day
-- **Deep Insights** — Weather delay trends, cancellation reasons, and tail number analysis
-- **Route & Airport Performance** — Most used routes, most delayed routes, and geographic map
-
-📄 [View Dashboard PDF](Flight_Delays_Dashboard.pdf)
-
----
-
-## 🗂️ Dataset
-
-📥 **Download the dataset here:**  
-[2015 Flight Delays and Cancellations — Kaggle](https://www.kaggle.com/datasets/usdot/flight-delays)
-
-Place all CSV files in the **root project folder** before running.
-
-| File | Description |
-|------|-------------|
-| `flights.csv` | 5.8M+ flight records with delay and cancellation info |
-| `airlines.csv` | Airline codes and names |
-| `airports.csv` | Airport codes and locations |
-
----
-
-## 🖥️ Streamlit App Features
-
-- **Dataset Overview** — shape, column types, sample rows
-- **Missing Values Analysis** — identify and visualize null values
-- **Average Delay by Airline** — bar chart comparison across all carriers
-- **Daily Flight Count** — time-series of flights per day throughout 2015
-- **Delay Cause Breakdown** — horizontal bar chart of avg delay by cause type
-- **Cancellation Analysis** — pie chart of cancelled vs non-cancelled flights with percentages
-
----
-
-## 🚀 How to Run
-
-### Step 1 — Install dependencies
+## Run
+Python 3.12 recommended:
 ```bash
 pip install -r requirements.txt
-```
-
-### Step 2 — Download the dataset
-Download from [Kaggle](https://www.kaggle.com/datasets/usdot/flight-delays) and place `flights.csv`, `airlines.csv`, `airports.csv` in the project root.
-
-### Step 3 — Launch the Streamlit app
-```bash
 streamlit run Flight.py
 ```
+File paths resolve relative to the application. Missing files and columns produce setup guidance. Flight data is loaded through one cached function, eliminating the earlier duplicate uncached read.
 
----
+## Streamlit views
+Dataset preview and types; missing values; average arrival delay by airline; daily flight counts; mean recorded delay minutes by cause; cancellation breakdown with explicit 0/1 labels.
 
-## 📦 Tech Stack
+## Interpretation and limits
+- Cause averages exclude missing entries and must not be read as percentages of all flights or total delay attribution.
+- Cancellation percentages use all rows with a non-missing cancellation flag.
+- Missing arrival delay is not treated as an on-time arrival.
+- This is descriptive analysis, not a flight-delay prediction model.
+- The full CSV is large; local memory must be sufficient. No hosted full-dataset deployment is claimed.
 
-| Category | Tools |
-|----------|-------|
-| Language | Python 3 |
-| Data Processing | Pandas |
-| Visualization | Matplotlib, Seaborn |
-| Dashboard | Streamlit |
-| BI Reporting | Power BI |
+## Verification
+The missing-file path and a small synthetic flight CSV were exercised in Streamlit. This is a runtime smoke test, not a fresh recomputation of the full Kaggle analysis.
 
----
-
-## 📁 Project Structure
-
-```
-flight-delays-analysis/
-│
-├── Flight.py                       # Streamlit EDA app
-├── requirements.txt                # Python dependencies
-├── README.md                       # Project documentation
-├── Flight_Delays_Dashboard.pdf     # Power BI dashboard export
-│
-└── data/                           # Place Kaggle CSV files here
-    ├── flights.csv
-    ├── airlines.csv
-    └── airports.csv
-```
-
----
-
-## 👤 Author
-
-**Madyan Alammari**  
-Computer Science — King Abdulaziz University  
-📧 Madyan3172001@gmail.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/madyan-alammari-73852a170)  
-🐙 [GitHub](https://github.com/MadyanAlammari)
+## Author
+Madyan Alammari · Computer Science, King Abdulaziz University
+[LinkedIn](https://www.linkedin.com/in/madyan-alammari/) · [Portfolio](https://madyanalammari.github.io/)
