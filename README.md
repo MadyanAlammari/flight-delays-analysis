@@ -44,3 +44,7 @@ The missing-file path and a small synthetic flight CSV were exercised in Streaml
 ## Author
 Madyan Alammari · Computer Science, King Abdulaziz University
 [LinkedIn](https://www.linkedin.com/in/madyan-alammari/) · [Portfolio](https://madyanalammari.github.io/)
+
+## Power BI dashboard files
+- [Download Flights.pbix from Google Drive (319 MB)](https://drive.google.com/file/d/1HoN_2GZ-6rCfypxg4R8YkM4ffdVAaJ6S/view?usp=drivesdk) — open in Power BI Desktop. Hosted externally due to file size.
+- [Preview the dashboard as PDF](https://drive.google.com/file/d/1xW2HBC1NagYzwnxTc0oqfLQtYx1nIUXb/view?usp=drivesdk).
